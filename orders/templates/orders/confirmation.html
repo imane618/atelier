@@ -1,0 +1,10 @@
+{% extends "base/base.html" %}
+{% block content %}
+<div class="container py-4">
+    <h2>Merci pour votre commande, {{ order.user.username }} !</h2>
+    <p>Commande N° {{ order.id }} créée le {{ order.created_at|date:"d/m/Y H:i" }}</p>
+    <p>Total : {{ order.total }} MAD</p>
+    <p>Adresse de livraison : {{ order.shipping_address }}</p>
+    <a href="{% url 'home' %}" class="btn btn-primary">Retour à l'accueil</a>
+</div>
+{% endblock %}
